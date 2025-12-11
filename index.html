@@ -1,0 +1,53 @@
+<html>
+<head>
+<title>Sort My Name App By Dhanu</title>
+<style> 
+         *{font-size:40px; margin:auto; text-align:center;}
+           body{background-color:azure;}
+    
+
+</style>
+</head>
+    <body>
+      <br/>
+          <h1>Sort My Name App</h1><br/>
+          <form onsubmit="check()">
+    <input type="text" id="str1" placeholder="Enter First String"/><br/><br/>
+    <input type="text" id="str2" placeholder="Enter Second String"/><br/><br/>
+    <input type="submit" value="Check"/>
+          </form>
+<h2 id="msg"></h2>
+
+<script>
+     
+       function check()
+    
+   {
+        event.preventDefault();
+         
+        let str1 = document.getElementById("str1");
+        let str2 = document.getElementById("str2");
+        let msg = document.getElementById("msg");
+             
+         if (str1.value === "" || str2.value === "") 
+        {
+        alert("Both strings should not be empty");
+        msg.innerHTML = "";
+        return;
+        }
+ 
+         let s1 = str1.value.toLowerCase().split("").sort().join("");
+          let s2 = str2.value.toLowerCase().split("").sort().join("");
+
+    if (s1 === s2)  
+        msg.innerHTML = "Yes, They Are Anagrams!";
+    else  
+        msg.innerHTML = "No, They Are Not Anagrams!";
+}
+
+
+
+
+</script>
+</body>
+</html>
